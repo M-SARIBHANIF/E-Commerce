@@ -41,3 +41,7 @@ nav ul button:hover {
 .MuiBadge-badge {
   background-color: #ff5722 !important;
 }
+
+.catagorypanel button {
+  text-transform: capitalize !important;
+}

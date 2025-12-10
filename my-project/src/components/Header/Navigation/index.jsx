@@ -1,18 +1,27 @@
-import React from 'react';
+import React,{ useState } from 'react';
 import Button from '@mui/material/Button';
 import { CiMenuFries } from "react-icons/ci";
 import { HiOutlineArrowRightStartOnRectangle } from "react-icons/hi2";
 import { Link } from 'react-router-dom';
 import { SiFreelancer } from "react-icons/si";
+import CatagoryPanel from './CatagoryPanel';
 
 
 
 const Navigation = () => {
+
+    const [isOpenCatagorypanel, setIsOpenCatagoryPanel] = useState(false);
+
+    const openCatagorypanel = () => {
+        setIsOpenCatagoryPanel(true);
+    }
+
     return (
+        <>
         <nav className='py-2'>
             <div className="container flex items-center justify-end gap-9">
                 <div className="col_1 w-[15%]">
-                    <Button className='!text-black gap-2 w-full text-[12px]'><CiMenuFries/>Shop by Category<HiOutlineArrowRightStartOnRectangle className='ml-auto'/></Button>
+                    <Button className='!text-black gap-2 w-full text-[12px]' onClick={openCatagorypanel}><CiMenuFries/>Shop by Category<HiOutlineArrowRightStartOnRectangle className='ml-auto'/></Button>
                 </div>
                 <div className="col_2 w-[65%]">
                     <ul className='flex items-center justify-center gap-5'>
@@ -50,6 +59,8 @@ const Navigation = () => {
                 </div>
             </div>
         </nav>
+        <CatagoryPanel isOpenCatagorypanel={isOpenCatagorypanel} setIsOpenCatagoryPanel={setIsOpenCatagoryPanel}/>
+        </>
     );
 };
 
