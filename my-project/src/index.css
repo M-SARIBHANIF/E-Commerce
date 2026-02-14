@@ -11,6 +11,7 @@ body {
   font-family: "Montserrat", sans-serif;
   font-optical-sizing: auto;
   background-color: #f5f0f0;
+  overflow-x: hidden;
 }
 .container {
     width: 95%;
@@ -45,3 +46,154 @@ nav ul button:hover {
 .catagorypanel button {
   text-transform: capitalize !important;
 }
+
+nav li .submenu {visibility: hidden; z-index: 1000;}
+nav li:hover .submenu {opacity: 1 !important; visibility: inherit; top: 100%;}
+nav li .submenu li:hover button{color: #ff5722 !important;}
+nav li .submenu li .submenu {opacity: 0 !important; top: 0px !important; left: 120% !important;}
+nav li .submenu li:hover .submenu {opacity: 1 !important; left: 100% !important;}
+nav li .submenu li .submenu button{color: rgba(0, 0, 0, 0.80) !important;}
+nav li .submenu li .submenu li:hover button{color: #ff5722 !important;}
+
+.mySwiper{
+  position: relative;
+  overflow: hidden !important;
+}
+
+/* force blog slider to hide overflow (overrides .mySwiper) */
+.BlogSlider {
+  overflow: hidden !important;
+}
+
+/* force HomeSlider to hide overflow (overrides .mySwiper) */
+.HomeSlider,
+.HomeSlider .container,
+.HomeSlider .mySwiper {
+  overflow: visible !important;
+}
+
+/* ensure arrows sit above slides */
+.mySwiper .swiper-button-prev,
+.mySwiper .swiper-button-next {
+  z-index: 40;
+}
+
+/* scoped styles to override Swiper default and control sizing */
+.mySwiper .swiper-button-prev,
+.mySwiper .swiper-button-next {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff;
+  border-radius: 50%;
+  width: 38px !important;
+  height: 38px !important;
+  min-width: 38px !important;
+  padding: 0 !important;
+  color: #000 !important;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+}
+
+/* smaller arrow icon and consistent line-height */
+/* target both pseudo-elements and any svg children Swiper may inject */
+.mySwiper .swiper-button-prev::after,
+.mySwiper .swiper-button-next::after,
+.mySwiper .swiper-button-prev:after,
+.mySwiper .swiper-button-next:after {
+  font-size: 16px !important;
+  color: #000 !important;
+  line-height: 1 !important;
+  display: inline-block !important;
+  width: 16px !important;
+  height: 16px !important;
+  transform: none !important;
+  -webkit-transform: none !important;
+  vertical-align: middle !important;
+}
+
+/* if Swiper injects an SVG element instead of a pseudo-element */
+.mySwiper .swiper-button-prev svg,
+.mySwiper .swiper-button-next svg {
+  width: 16px !important;
+  height: 16px !important;
+  display: block !important;
+}
+
+/* ensure no extra padding or scaling from Swiper */
+.mySwiper .swiper-button-prev,
+.mySwiper .swiper-button-next {
+  padding: 0 !important;
+  transform: none !important;
+}
+
+.HomeCatSlider .swiper-button-prev,
+.HomeCatSlider .swiper-button-next {
+  width: 30px !important;
+  height: 30px !important;
+  min-width: 38px !important;
+  min-height: 38px !important;
+}
+
+.HomeCatSlider .swiper-button-prev{
+  left: -15px !important;
+}
+
+.HomeCatSlider .swiper-button-next{
+  right: -15px !important;
+}
+
+.HomeCatSlider{
+  overflow: inherit !important;
+}
+
+.HomeCatSlider .item{
+  border: 1px solid rgba(0, 0, 0, 0.1);
+}
+.HomeCatSlider .item:hover{
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  border: 1px solid rgba(0, 0, 0, 0.2);
+}
+.HomeCatSlider .item img{
+  transition: transform 0.3s ease;
+  transform: scale(1);
+}
+
+.HomeCatSlider .item:hover{
+  transform: scale(1.1);
+}
+
+::-webkit-scrollbar {
+  width: 10px !important;
+  height: 10px !important;
+}
+
+::-webkit-scrollbar-track {
+  background: #a5a4a4; 
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c0a79b; 
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #ff5722; 
+}
+
+.MuiTabs-indicator {
+  background-color: #ff5722 !important;
+}
+
+.MuiTab-textColorPrimary.Mui-selected{
+  color: #ff5722 !important;
+}
+
+.product-items .title{
+  line-height: 20px;
+}
+
+.product-slider .swiper-wrapper{
+  padding-bottom: 15px;
+  margin-left: -15px;
+  margin-right: -15px;
+}
+
