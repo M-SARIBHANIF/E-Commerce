@@ -24,6 +24,7 @@ const HomeCatSlider = () => {
                     spaceBetween={10}
                     navigation={false}
                     modules={[Navigation, Autoplay]}
+                    loop={true}
                     autoplay={{
                     delay: 2500,
                     disableOnInteraction: false,
