@@ -14,7 +14,8 @@ import Tabs from '@mui/material/Tabs';
 import Tab from '@mui/material/Tab';
 import Box from '@mui/material/Box';
 import BlogItem from '../../components/BlogItem';
-import Footer from '../../components/Footer';
+import HomeSlidderAlt from '../../components/HomeSliderAlt';
+import BannerBoxAlt from '../../components/BannerBoxAlt';
 
 
 
@@ -41,27 +42,39 @@ const Home = () => {
 
                         <div className='rightsec'>
                             <Box sx={{ maxWidth: { xs: 320, sm: 480 }, bgcolor: 'background.paper' }}>
-                            <Tabs
-                                value={value}
-                                onChange={handleChange}
-                                variant="scrollable"
-                                scrollButtons="auto"
-                                aria-label="scrollable auto tabs example"
-                            >
-                                <Tab label="Item One" />
-                                <Tab label="Item Two" />
-                                <Tab label="Item Three" />
-                                <Tab label="Item Four" />
-                                <Tab label="Item Five" />
-                                <Tab label="Item Six" />
-                                <Tab label="Item Seven" />
-                            </Tabs>
-                        </Box>
+                                <Tabs
+                                    value={value}
+                                    onChange={handleChange}
+                                    variant="scrollable"
+                                    scrollButtons="auto"
+                                    aria-label="scrollable auto tabs example"
+                                >
+                                    <Tab label="Item One" />
+                                    <Tab label="Item Two" />
+                                    <Tab label="Item Three" />
+                                    <Tab label="Item Four" />
+                                    <Tab label="Item Five" />
+                                    <Tab label="Item Six" />
+                                    <Tab label="Item Seven" />
+                                </Tabs>
+                            </Box>
                         </div>
                     </div>
 
                     <ProductSlider items={5}/>
 
+                </div>
+            </section>
+
+            <section className='py-8 bg-white'>
+                <div className="container flex items-center gap-4">
+                    <div className="part1 w-[70%]">
+                       <HomeSlidderAlt/>
+                    </div>
+                    <div className="part2 w-[30%] flex items-center justify-center flex-col gap-4">
+                        <BannerBoxAlt info="left" image="b.jpg"/>
+                        <BannerBoxAlt info="right" image="c.jpg"/>
+                    </div>
                 </div>
             </section>
 
@@ -113,6 +126,7 @@ const Home = () => {
                     spaceBetween={10}
                     navigation={true}
                     modules={[Navigation, Autoplay]}
+                    loop={true}
                     autoplay={{
                     delay: 2500,
                     disableOnInteraction: true,
@@ -135,9 +149,7 @@ const Home = () => {
                 </div>
             </section>
 
-            <section>
-                <Footer/>
-            </section>
+
         </>
     )
 }

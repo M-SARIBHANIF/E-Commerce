@@ -13,6 +13,7 @@ const AdsBannerSlider = (props) => {
                 spaceBetween={10}
                 navigation={true}
                 modules={[Navigation, Autoplay]}
+                loop={true}
                 autoplay={{
                 delay: 2500,
                 disableOnInteraction: false,
